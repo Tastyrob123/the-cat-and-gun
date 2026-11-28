@@ -24,7 +24,7 @@
     var weg = art === 'entwurf' ? 'entwurf.json' : 'stand.json';
     return fetch(BASIS + weg, { cache: 'no-store' }).then(function (r) {
       if (r.ok) return r.json();
-      if (art !== 'entwurf') return fetch(BASIS + 'fundus.json', { cache: 'no-store' }).then(function (r2) { if (!r2.ok) throw new Error('FUNDUS · ' + r2.status); return r2.json(); });
+      if (art !== 'entwurf') return fetch(BASIS + 'fundus.json', { cache: 'no-store' }).then(function (r2) { if (!r2.ok) throw new Error('BRAND · ' + r2.status); return r2.json(); });
       return holen('stand');
     });
   }
@@ -44,8 +44,8 @@
       return sichtbar(d, opt.alle);
     });
   }
-  function daten() { if (!letzte) throw new Error('FUNDUS · Erst Fundus.laden() aufrufen.'); return sichtbar(letzte, false); }
-  function roh() { if (!letzte) throw new Error('FUNDUS · Erst Fundus.laden() aufrufen.'); return letzte; }
+  function daten() { if (!letzte) throw new Error('BRAND · Call Fundus.laden() first.'); return sichtbar(letzte, false); }
+  function roh() { if (!letzte) throw new Error('BRAND · Call Fundus.laden() first.'); return letzte; }
 
   function farben(opt) {
     var d = daten(), w = opt && opt.welt;
@@ -79,8 +79,8 @@
   function element(id, opt) {
     opt = opt || {};
     var d = roh(), e = d.elemente.find(function (x) { return x.id === id; });
-    if (!e) return Promise.reject(new Error('FUNDUS · Element «' + id + '» gibt es nicht.'));
-    var p = svgCache[e.datei] || (svgCache[e.datei] = fetch(adresse(e.datei), { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('FUNDUS · ' + e.datei + ' ' + r.status); return r.text(); }));
+    if (!e) return Promise.reject(new Error('BRAND · Element «' + id + '» does not exist.'));
+    var p = svgCache[e.datei] || (svgCache[e.datei] = fetch(adresse(e.datei), { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('BRAND · ' + e.datei + ' ' + r.status); return r.text(); }));
     return p.then(function (svg) { return faerben(svg, e, opt.teile || {}); });
   }
   function teilWert(e, t, wunsch) {

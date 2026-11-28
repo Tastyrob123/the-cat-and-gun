@@ -35,7 +35,7 @@
     if (W[k]) return W[k];
     return lokal() && P[k] ? 'http://127.0.0.1:' + P[k] + pfad : pfad;
   }
-  function stube() { var P = (window.WO_HAUS || {}).ports || {}; if (/\/_werkzeuge\//.test(location.pathname) && !lokal()) return '../maison/'; return /\/_werkzeuge\//.test(location.pathname) && P.zentrale ? 'http://127.0.0.1:' + P.zentrale + '/the-cat-and-gun/haus/_werkzeuge/maison/' : '/maison/'; }
+  function stube() { var P = (window.WO_HAUS || {}).ports || {}; if (!/\/_werkzeuge\//.test(location.pathname)) return '/maison/'; return lokal() && P.zentrale ? 'http://127.0.0.1:' + P.zentrale + '/the-cat-and-gun/haus/_werkzeuge/maison/' : '../maison/'; }   /* online relativ (Online-Test 28.11.2026) */
   function zname() { return window.WO && WO.name ? WO.name('zentrale') : 'Control panel'; }
   function fakt(W, fid) {
     var bs = (W && W.steckbrief) || [];

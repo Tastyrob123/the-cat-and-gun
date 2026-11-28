@@ -82,7 +82,7 @@ async function api(was, daten) {
   const kopf = { 'X-Carte-Wer': encodeURIComponent(WER), 'X-Carte-Rolle': ROLLE };
   const o = daten === undefined ? { cache: 'no-store', headers: kopf } : { method: 'POST', headers: { 'Content-Type': 'application/json', ...kopf }, body: JSON.stringify(daten) };
   let r;
-  try { r = await fetch(API + was, o); } catch (e) { const f = new Error('No connection. Your input is still here. Please try again in a moment.'); f.stichwort = 'VERBINDUNG'; throw f; }
+  try { r = await fetch(API + was, o); } catch (e) { const f = new Error('No connection. Your input is still here. Please try again in a moment.'); f.stichwort = 'CONNECTION'; throw f; }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(j.fehler || 'That did not work.'); e.stichwort = j.stichwort || ''; e.status = r.status; throw e; }
   return j;

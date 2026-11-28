@@ -41,13 +41,17 @@
     }
     zeigeReiter(reiter);
   }
+  /* Dateinamen beim Herunterladen englisch (Robert 28.11.2026, wie im Brand book): Kennungen des Fundus sind deutsch, die Datei heisst
+     «<haus>-wordmark-black.svg». Wortliste wie livre.js (EN). */
+  const EN_DATEI = x => { const m = String(x).match(/^(.*?)(\.[a-z0-9]+)?$/i), w = { wortmarke: 'wordmark', et: 'ampersand', schwarz: 'black', weiss: 'white', dunkel: 'dark', hell: 'light', tapete: 'pattern', zeichen: 'mark', farbe: 'colour', farben: 'colours', schrift: 'font', schriften: 'fonts' };
+    return 'the-cat-and-gun-' + m[1].split('-').map(t => w[t] || t).join('-') + (m[2] || ''); };
   function dateienHtml() {
     return `<p class="ms-leise ll-satz">To download as SVG, for the printer. In the editor, the brand kit puts the wordmark and the marks straight on the page.</p>
       <div class="ll-dateien">${L().dateien.filter(d => d.var && d.var.length).map(d => d.var.map(v => {
         const svg = v.dateien.find(x => x.endsWith('.svg')), png = v.dateien.find(x => x.endsWith('.png')), webp = v.dateien.find(x => x.endsWith('.webp'));
         const bild = !(svg || png || webp) ? `<span class="ll-d__f ll-d__f--${v.grund}"><em class="ll-d__art">${esc(v.dateien[0].split('.').pop().toUpperCase())}</em></span>` : d.k === 'tapete' ? `<span class="ll-d__f ll-d__f--${v.grund}" style="background-image:url('${DS.livreUrl('dateien/')}${webp || png}')"></span>` : `<span class="ll-d__f ll-d__f--${v.grund}"><img src="${DS.livreUrl('dateien/')}${svg || png}" alt="" loading="lazy" decoding="async"></span>`;
         return `<figure class="ll-d">${bild}<figcaption><b>${esc(d.n || NAME[d.k] || d.k)}</b><small>SVG</small>
-          <span class="ll-d__l">${v.dateien.map(x => `<a href="${DS.livreUrl('dateien/' + x)}" download>${x.split('.').pop().toUpperCase()}${IC.ab}</a>`).join('')}</span></figcaption></figure>`;
+          <span class="ll-d__l">${v.dateien.map(x => `<a href="${DS.livreUrl('dateien/' + x)}" download="${esc(EN_DATEI(x))}">${x.split('.').pop().toUpperCase()}${IC.ab}</a>`).join('')}</span></figcaption></figure>`;
       }).join('')).join('')}</div>`;
   }
   function zeigeReiter(k) {

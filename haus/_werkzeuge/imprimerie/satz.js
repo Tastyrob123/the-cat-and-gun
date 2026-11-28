@@ -234,8 +234,8 @@
     return DS.bildUrl(M, key, false);
   };
   /* Seite des Brand book (lokal eigener Server :9732, online neben den Werkzeugen); Brand book editor :9737 */
-  DS.livreSeite = () => /^(9738)$/.test(location.port) ? 'http://127.0.0.1:9732/_werkzeuge/livre/' : '../livre/';
-  DS.editorSeite = () => /^(9738)$/.test(location.port) ? 'http://127.0.0.1:9737/_werkzeuge/markenbuch-editor/' : '../markenbuch-editor/';
+  DS.livreSeite = () => /^(9738)$/.test(location.port) ? 'http://127.0.0.1:10032/_werkzeuge/livre/' : '../livre/';
+  DS.editorSeite = () => /^(9738)$/.test(location.port) ? 'http://127.0.0.1:10037/_werkzeuge/markenbuch-editor/' : '../markenbuch-editor/';
   /* Logo-Dateien als Bild gibt es nicht: Zeichen, Wortmarke und «THE CAT» sind Vektor (Element «zeichen», z 1/2/3) */
   DS.livreDateien = () => [];
   DS.ladeLivre = async () => null;

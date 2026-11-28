@@ -18,7 +18,7 @@ window.WO_HAUS = { kurz: 'catgun', name: 'The Cat & Gun', voll: 'The Cat & Gun',
     druck: 'Signs, stickers and posts in the style of the house.' },
   wege: { zentrale: '/the-cat-and-gun/haus/_werkzeuge/maison/', website: '/the-cat-and-gun/haus/_werkzeuge/bureau/', karten: '/the-cat-and-gun/haus/_werkzeuge/carte/', gaeste: '/the-cat-and-gun/haus/_werkzeuge/reception/', marke: '/the-cat-and-gun/haus/_werkzeuge/livre/', besuche: '/the-cat-and-gun/haus/_werkzeuge/registre/', druck: '/the-cat-and-gun/haus/_werkzeuge/imprimerie/' },
   /* Prüfserver je Werkzeug (_werkzeuge/<schlüssel>/AUFTRAG.md); Wege zwischen Werkzeugen immer 127.0.0.1, nie localhost (Fehlerbuch 10a) */
-  ports: { karten: 9730, zentrale: 9731, marke: 9732, website: 9733, sticker: 9734, gaeste: 9735, besuche: 9736, markeneditor: 9737, druck: 9738, werkbank: 9739, unterbau: 9740 } };
+  ports: { karten: 10030, zentrale: 10031, marke: 10032, website: 10033, sticker: 10034, gaeste: 10035, besuche: 10036, markeneditor: 10037, druck: 10038, werkbank: 10039, unterbau: 10040 } };
 /* Lokal (Prüfserver je Werkzeug) zeigen die Wege zu den ANDEREN Werkzeugen auf deren eigenen Server unter 127.0.0.1, nie auf den eigenen Port
    (Fund culinarium-reception 28.10.2026: der Knopf «La Maison» öffnete /the-cat-and-gun/haus/_werkzeuge/maison/ auf einem fremden Port ohne Stand-Wege; Fehlerbuch 10a). Online bleiben sie relativ.
    Wer selbst schon absolute Wege setzt: nur Wege umschreiben, die noch mit «/» beginnen (WO_HAUS.wegeLokal = true zeigt, dass es hier geschah). */

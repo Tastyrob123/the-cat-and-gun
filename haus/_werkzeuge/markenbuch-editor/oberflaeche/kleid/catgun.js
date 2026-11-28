@@ -14,7 +14,7 @@ window.WO_HAUS = { kurz: 'catgun', name: 'The Cat & Gun', voll: 'The Cat & Gun, 
   wege: { zentrale: '/the-cat-and-gun/haus/_werkzeuge/maison/', website: '/the-cat-and-gun/haus/_werkzeuge/bureau/', karten: '/the-cat-and-gun/haus/_werkzeuge/carte/', gaeste: '/the-cat-and-gun/haus/_werkzeuge/reception/', marke: '/the-cat-and-gun/haus/_werkzeuge/markenbuch-editor/',
     besuche: '/the-cat-and-gun/haus/_werkzeuge/registre/', druck: '/the-cat-and-gun/haus/_werkzeuge/imprimerie/', sticker: '/the-cat-and-gun/haus/_werkzeuge/sticker/', buch: '/the-cat-and-gun/haus/_werkzeuge/livre/' },
   /* Eigene lokale Ports von The Cat & Gun (mac-brief 23.11.2026; auf 908x/938x/947x laufen andere Häuser); Wege zwischen Werkzeugen immer 127.0.0.1, nie localhost (Fehlerbuch 10a) */
-  ports: { karten: 9730, zentrale: 9731, buch: 9732, website: 9733, sticker: 9734, gaeste: 9735, besuche: 9736, marke: 9737, druck: 9738, werkbank: 9739, unterbau: 9740 } };
+  ports: { karten: 10030, zentrale: 10031, buch: 10032, website: 10033, sticker: 10034, gaeste: 10035, besuche: 10036, marke: 10037, druck: 10038, werkbank: 10039, unterbau: 10040 } };
 /* Lokal zeigen die Wege zu den ANDEREN Werkzeugen auf deren eigenen Server unter 127.0.0.1. Der Weg zum eigenen Werkzeug bleibt relativ
    (gleich, auf welchem Port der Prüfserver läuft). Online bleiben alle Wege relativ. */
 (function () {

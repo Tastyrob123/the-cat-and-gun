@@ -19,7 +19,7 @@ window.WO_HAUS = { kurz: 'catgun', name: 'The Cat & Gun', voll: 'The Cat & Gun S
     druck: 'Stickers, signs and posts in the style of the house.' },
   wege: { zentrale: '/the-cat-and-gun/haus/_werkzeuge/maison/', website: '/the-cat-and-gun/haus/_werkzeuge/bureau/', karten: '/the-cat-and-gun/haus/_werkzeuge/carte/', gaeste: '/the-cat-and-gun/haus/_werkzeuge/reception/', marke: '/the-cat-and-gun/haus/_werkzeuge/livre/', besuche: '/the-cat-and-gun/haus/_werkzeuge/registre/', druck: '/the-cat-and-gun/haus/_werkzeuge/imprimerie/' },
   /* Prüfserver je Werkzeug (AUFTRAG.md je Revier); Wege zwischen Werkzeugen immer 127.0.0.1, nie localhost (Fehlerbuch 10a) */
-  ports: { zentrale: 9731, website: 9733, karten: 9730, gaeste: 9735, marke: 9732, besuche: 9736, druck: 9738, website_lokal: 9736 } };
+  ports: { zentrale: 10031, website: 10033, karten: 10030, gaeste: 10035, marke: 10032, besuche: 10036, druck: 10038, website_lokal: 10036 } };
 /* Wege zu den anderen Werkzeugen bleiben auch lokal relativ (/the-cat-and-gun/haus/_werkzeuge/<werkzeug>/): der Server von Visitors leitet auf den Prüfserver des Werkzeugs
    (Port oben, immer 127.0.0.1), wenn es dort antwortet, sonst zeigt er eine Seite «not open on this computer» (Mac-Prüfung 23.11.2026, Punkt 19:
    feste Ports führten ins Leere, wenn das Werkzeug nicht lief oder ein anderes Haus auf dem Port antwortete). Online liegen alle unter derselben Adresse. */

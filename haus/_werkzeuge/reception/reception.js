@@ -74,7 +74,10 @@ function rasterFuellen() {
   });
 }
 addEventListener('resize', () => rasterFuellen());
-const STUBE = /\/_werkzeuge\//.test(location.pathname) && !/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname) ? '../maison/' : /\/_werkzeuge\//.test(location.pathname) ? 'http://127.0.0.1:' + ((window.WO_HAUS || {}).ports || {}).zentrale + '/the-cat-and-gun/haus/_werkzeuge/maison/' : '/maison/';
+/* Rückweg zum Control panel: lokal auf dessen Port, online relativ daneben (../maison/); vorher stand er auch online auf 127.0.0.1 (Online-Test 28.11.2026) */
+const STUBE = /\/_werkzeuge\//.test(location.pathname)
+  ? (/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname) && ((window.WO_HAUS || {}).ports || {}).zentrale ? 'http://127.0.0.1:' + WO_HAUS.ports.zentrale + '/the-cat-and-gun/haus/_werkzeuge/maison/' : '../maison/')
+  : '/maison/';
 const SYM = {
   buch: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.2c2-.8 3.8-.6 5.5.6 1.7-1.2 3.5-1.4 5.5-.6v9.6c-2-.8-3.8-.6-5.5.6-1.7-1.2-3.5-1.4-5.5-.6z"/><path d="M8 3.8v9.6"/></svg>',
   chat: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 13.5 4v5.5A1.5 1.5 0 0 1 12 11H7l-3 2.5V11a1.5 1.5 0 0 1-1.5-1.5z"/></svg>',
@@ -117,7 +120,7 @@ async function api(was, daten) {
   try {
     const vorab = daten === undefined && window.__vorab && window.__vorab[was]; if (vorab) delete window.__vorab[was];   // schon beim Laden der Seite geholt (index.html), nur einmal
     r = await (vorab || fetch('api/' + was, daten === undefined ? { cache: 'no-store' } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten) }));
-  } catch (e) { throw new Error('VERBINDUNG · No connection. Your text is still here. Please try again in a moment.'); }
+  } catch (e) { throw new Error('CONNECTION · No connection. Your text is still here. Please try again in a moment.'); }
   let d = {};
   try { d = await r.json(); } catch (e) { throw new Error('SERVER · The answer could not be read (' + r.status + ').'); }
   if (!r.ok) throw new Error(d.fehler || ('SERVER · Error ' + r.status));
@@ -127,7 +130,7 @@ async function api(was, daten) {
 function fehler(e) {
   const m = String((e && e.message) || e), st = (m.match(/^([A-ZÄÖÜ-]+) · /) || [])[1] || '';
   const kn = [['What to do?', () => window.open('pruefung.html#' + (st || 'SERVER'), '_blank', 'noopener')]];
-  if (st === 'KONFLIKT') kn.unshift(['Reload', () => location.reload()]);
+  if (st === 'CONFLICT') kn.unshift(['Reload', () => location.reload()]);
   quit(m.replace(/^[A-ZÄÖÜ-]+ · /, ''), st ? 'Keyword ' + st : '', kn, true, 12000);
 }
 function quit(titel, text, knoepfe = [], fehl = false, dauer = 9000) {
@@ -741,12 +744,12 @@ function dateiS() {
 }
 function verkleinere(datei) {
   return new Promise((ok, nein) => {
-    if (!/^image\/(jpeg|png|webp|gif|heic|heif|avif)$/.test(datei.type || '') && !/\.(jpe?g|png|webp|gif|heic|avif)$/i.test(datei.name || '')) return nein(new Error('BILD · «' + datei.name + '» is not a photo. Please choose a JPG, PNG or WebP photo.'));
+    if (!/^image\/(jpeg|png|webp|gif|heic|heif|avif)$/.test(datei.type || '') && !/\.(jpe?g|png|webp|gif|heic|avif)$/i.test(datei.name || '')) return nein(new Error('PHOTO · «' + datei.name + '» is not a photo. Please choose a JPG, PNG or WebP photo.'));
     const u = URL.createObjectURL(datei), im = new Image();
     im.onload = () => { const m = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
       c.width = Math.round(im.naturalWidth * m); c.height = Math.round(im.naturalHeight * m); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
       const d = c.toDataURL('image/jpeg', 0.86); ok({ daten: d, vorschau: d, breite: c.width, hoehe: c.height, klein: Math.max(im.naturalWidth, im.naturalHeight) < 600 }); };
-    im.onerror = () => { URL.revokeObjectURL(u); nein(new Error('BILD · «' + datei.name + '» cannot be opened as a photo. Please choose a JPG, PNG or WebP photo.')); };
+    im.onerror = () => { URL.revokeObjectURL(u); nein(new Error('PHOTO · «' + datei.name + '» cannot be opened as a photo. Please choose a JPG, PNG or WebP photo.')); };
     im.src = u;
   });
 }
@@ -1028,7 +1031,7 @@ document.addEventListener('keydown', e => {
      (Abnahme 28.11.2026, wie Sticker editor c9b45579; vorher blieb das Werkzeug dann stehen). */
   const tuerZeit = setTimeout(() => { $('#tuer').hidden = false; $('#tuer-t').textContent = 'The server part does not answer.'; }, 12000);
   try { S.ue = await api('ueberblick'); }
-  catch (e) { clearTimeout(tuerZeit); $('#tuer').hidden = false; $('#tuer-t').textContent = /^VERBINDUNG · /.test(e.message || '') ? 'No connection to the server part. Please reload in a moment.' : String(e.message || e).replace(/^[A-ZÄÖÜ]+ · /, ''); return; }
+  catch (e) { clearTimeout(tuerZeit); $('#tuer').hidden = false; $('#tuer-t').textContent = /^CONNECTION · /.test(e.message || '') ? 'No connection to the server part. Please reload in a moment.' : String(e.message || e).replace(/^[A-ZÄÖÜ]+ · /, ''); return; }
   clearTimeout(tuerZeit); $('#tuer').hidden = true;
   const h = location.hash.slice(1);
   try { S.ansicht = TITEL[h] ? h : ((/\/maison\/?(index\.html)?([?#].*)?$/.test(document.referrer) && ((performance.getEntriesByType('navigation')[0] || {}).type !== 'reload')) ? (localStorage.removeItem('reception-ansicht'), 'start') : localStorage.getItem('reception-ansicht') || 'start'); }   /* Aus dem Control panel geöffnet: immer die Übersicht (R15) */ catch (e) { S.ansicht = 'start'; }

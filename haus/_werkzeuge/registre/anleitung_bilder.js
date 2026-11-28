@@ -3,7 +3,7 @@
    node anleitung_bilder.js [basis]   (Server von Visitors muss laufen, eigener Port 9736) */
 const path = require('path'), fs = require('fs');
 const PW = require('playwright');
-const A = process.argv[2] || 'http://127.0.0.1:9736/_werkzeuge/registre/';
+const A = process.argv[2] || 'http://127.0.0.1:10036/_werkzeuge/registre/';
 const AUS = path.join(__dirname, 'anleitung');
 const K = [
   /* Abnahme 28.11.2026: Bilder im neuen Look (26.11.2026); die Kopfkarte ist höher als das frühere Startbild, darum neue Scroll-Stellen */

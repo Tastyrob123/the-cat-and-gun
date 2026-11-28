@@ -121,10 +121,10 @@ const json = (code, d) => new Response(JSON.stringify(d), { status: code, header
 
 export async function antwort(request, env, holen = fetch) {
   const url = new URL(request.url);
-  if (request.method !== 'GET') return json(404, { fehler: 'WEG · The website does not count by itself (Cloudflare Web Analytics).' });
-  if (url.searchParams.get('beispiel')) return json(404, { fehler: 'WEG · Test data is read from beispiel/<days>.json.' });
+  if (request.method !== 'GET') return json(404, { fehler: 'ROUTE · The website does not count by itself (Cloudflare Web Analytics).' });
+  if (url.searchParams.get('beispiel')) return json(404, { fehler: 'ROUTE · Test data is read from beispiel/<days>.json.' });
   const tage = [7, 30, 90].includes(+url.searchParams.get('tage')) ? +url.searchParams.get('tage') : 30;
-  if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID || !env.CF_WA_SITE_TAG) return json(503, { fehler: 'EINRICHTUNG · Cloudflare Web Analytics is not connected yet.' });
+  if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID || !env.CF_WA_SITE_TAG) return json(503, { fehler: 'SETUP · Cloudflare Web Analytics is not connected yet.' });
   try {
     const heute = heuteSiargao();
     return json(200, stand(await abfragen(env, tage, heute, holen), tage, heute));

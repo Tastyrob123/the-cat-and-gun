@@ -1,24 +1,24 @@
 /* Prüfseite von Inquiries & chat (pruefung.html, Kopie von La Réception des Culinarium): eigenes Skript, weil die Website online keine eingebetteten Skripte zulässt (CSP). */
 (function () {
   var LEX = {
-    ANFRAGE: ['«This inquiry no longer exists.»', 'It was deleted in another window, or it was older than twelve months.', 'Press «Reload». The list then shows what is there now.'],
-    FORMULAR: ['A guest cannot send a question from the chat.', 'The question was empty, or the contact has a form that cannot be a phone number, email or Instagram name. The guest sees the message in the chat.', 'Nothing to do: the guest corrects it. If many guests see it, look at the chat on the website.'],
-    EINGABE: ['An entry was refused.', 'A field was empty, too long or in the wrong form.', 'Read the hint in the message and change the field. Your text stays in the window.'],
-    DATUM: ['«Please pick a date from the calendar.»', '«Valid until» had a date that does not exist.', 'Pick the date in the calendar, or leave the field empty for no end.'],
-    BILD: ['A photo could not be added.', 'The file is not a photo (only JPG, PNG or WebP), cannot be opened, or is too large even after it was made smaller.', 'Choose another photo. Small photos (under 600 px) work, but look soft.'],
-    KONFLIKT: ['«Someone changed the answers in another window.»', 'Two windows had the tool open; the other one saved first. Nothing was overwritten.', 'Copy your text, press «Reload», look at what the other window changed, and add your text again.'],
-    NICHTS: ['«Nothing changed, nothing published.»', 'The draft is the same as the answers file on the website.', 'Nothing to do.'],
-    LAEUFT: ['«Publishing is already running.»', 'Someone pressed «Publish» a moment ago, maybe in another window.', 'Wait a few seconds and look at the bar at the bottom.'],
-    PRUEFUNG: ['«The answers file did not check out. The website is unchanged.»', 'After writing, the file was read back and was not exactly what was checked. The old file is back.', 'Press «Publish» again. If it happens again: write down the time and the message.'],
-    VERLAUF: ['«This version does not exist.»', 'The earlier version was removed or never published.', 'Open «Earlier versions» again and pick another one.'],
+    REQUEST: ['«This inquiry no longer exists.»', 'It was deleted in another window, or it was older than twelve months.', 'Press «Reload». The list then shows what is there now.'],
+    FORM: ['A guest cannot send a question from the chat.', 'The question was empty, or the contact has a form that cannot be a phone number, email or Instagram name. The guest sees the message in the chat.', 'Nothing to do: the guest corrects it. If many guests see it, look at the chat on the website.'],
+    INPUT: ['An entry was refused.', 'A field was empty, too long or in the wrong form.', 'Read the hint in the message and change the field. Your text stays in the window.'],
+    DATE: ['«Please pick a date from the calendar.»', '«Valid until» had a date that does not exist.', 'Pick the date in the calendar, or leave the field empty for no end.'],
+    PHOTO: ['A photo could not be added.', 'The file is not a photo (only JPG, PNG or WebP), cannot be opened, or is too large even after it was made smaller.', 'Choose another photo. Small photos (under 600 px) work, but look soft.'],
+    CONFLICT: ['«Someone changed the answers in another window.»', 'Two windows had the tool open; the other one saved first. Nothing was overwritten.', 'Copy your text, press «Reload», look at what the other window changed, and add your text again.'],
+    NOTHING: ['«Nothing changed, nothing published.»', 'The draft is the same as the answers file on the website.', 'Nothing to do.'],
+    BUSY: ['«Publishing is already running.»', 'Someone pressed «Publish» a moment ago, maybe in another window.', 'Wait a few seconds and look at the bar at the bottom.'],
+    CHECK: ['«The answers file did not check out. The website is unchanged.»', 'After writing, the file was read back and was not exactly what was checked. The old file is back.', 'Press «Publish» again. If it happens again: write down the time and the message.'],
+    HISTORY: ['«This version does not exist.»', 'The earlier version was removed or never published.', 'Open «Earlier versions» again and pick another one.'],
     VEROEFFENTLICHEN: ['Changes wait, or nothing is published yet.', 'Answers you saved are in the draft. The chat on the website only knows what was published.', 'Press «Publish» in the bar at the bottom.'],
     WISSEN: ['The base answers are missing.', 'steckbrief.json is missing or damaged.', 'Build it again: python3 _bau/steckbrief_bau.py (needs the folder _quelle).'],
     DATEI: ['A file is damaged.', 'A stored file cannot be read and has no good backup.', 'Look under «Data» above. Write down the time and the message.'],
-    GROESSE: ['«This is too large.»', 'More than 200 kB in one request (9 MB for a photo, 12 kB for a chat question).', 'Make the text shorter or choose a smaller photo.'],
-    GRENZE: ['«Too many requests in a short time.»', 'Protection against mistakes and attacks: at most 900 calls, 120 changes and 6 chat questions per minute and sender.', 'Wait a minute.'],
+    SIZE: ['«This is too large.»', 'More than 200 kB in one request (9 MB for a photo, 12 kB for a chat question).', 'Make the text shorter or choose a smaller photo.'],
+    LIMIT: ['«Too many requests in a short time.»', 'Protection against mistakes and attacks: at most 900 calls, 120 changes and 6 chat questions per minute and sender.', 'Wait a minute.'],
     HOST: ['«Wrong address.»', 'The tool was opened through a foreign name.', 'Open it through 127.0.0.1.'],
-    HERKUNFT: ['«Not allowed.»', 'The request did not come from the tool itself (another page, another device).', 'Open the tool directly, not inside another page.'],
-    VERBINDUNG: ['«No connection.»', 'The server is not running, or the network was gone for a moment. Your text is still there.', 'Start the server (python3 "_werkzeuge/reception/server.py" 9735) and try again.'],
+    ORIGIN: ['«Not allowed.»', 'The request did not come from the tool itself (another page, another device).', 'Open the tool directly, not inside another page.'],
+    CONNECTION: ['«No connection.»', 'The server is not running, or the network was gone for a moment. Your text is still there.', 'Start the server (python3 "_werkzeuge/reception/server.py" 9735) and try again.'],
     SERVER: ['Error in the server part.', 'Something unexpected; the exact reason is in the message.', 'Reload. If it happens again: write down the time and the message.'],
     FRAGE: ['A question no longer exists.', 'It was deleted, or it was older than twelve months.', 'Reload.'],
     ANMELDUNG: ['No sign-in before the tool.', 'As planned until the tool is handed over (Master R22). Online, the Worker in _werkzeuge/unterbau/ asks for the password.', 'Nothing to do now.']
@@ -56,7 +56,7 @@
     var p = browser();
     fetch('api/zustand', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { zeichne(p.concat(d.punkte)); fehlerListe(d.fehler); })
-      .catch(function () { p.push({ gruppe: 'Server', was: 'Server part is running', stand: 'rot', text: 'does not answer', stichwort: 'VERBINDUNG' }); zeichne(p); fehlerListe([]); });
+      .catch(function () { p.push({ gruppe: 'Server', was: 'Server part is running', stand: 'rot', text: 'does not answer', stichwort: 'CONNECTION' }); zeichne(p); fehlerListe([]); });
   }
   $('#neu').onclick = pruefe;
   document.querySelectorAll('[data-rep]').forEach(function (b) {

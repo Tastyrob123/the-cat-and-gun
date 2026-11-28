@@ -1,5 +1,5 @@
 {
- "_lies_mich": "Beschreibung des Hauses für das Werkzeug «website» (Edit website). The Cat & Gun, Catangnan, Siargao: Café und Bar, Website englisch. Jeder Text, jede Zahl, jedes Foto wird aus den gebauten Seiten gelesen (website/ des Projekts). Läuft im Rahmen des Hauses: /the-cat-and-gun/haus/_werkzeuge/bureau/. Geschrieben von _werkzeuge/bureau/beschreibung.py, nie von Hand ändern.",
+ "_lies_mich": "Beschreibung des Hauses für das Werkzeug «website» (Edit website). The Cat & Gun, Catangnan, Siargao: Café und Bar, Website englisch. Jeder Text, jede Zahl, jedes Foto wird aus den gebauten Seiten gelesen (website/ des Projekts). Läuft im Rahmen des Hauses: http://127.0.0.1:9733/_werkzeuge/bureau/. Geschrieben von _werkzeuge/bureau/beschreibung.py, nie von Hand ändern.",
  "seiten": [
   {
    "datei": "index.html"

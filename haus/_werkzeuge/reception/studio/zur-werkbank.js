@@ -120,7 +120,7 @@
   var basis = fremd ? (von.o ? von.o + '/' : (/^\/imprimerie\//.test(location.pathname) ? location.origin + '/' : '')) : (von.o ? von.o + '/' : WURZEL);
   if (!basis) return;
   /* The Cat & Gun (Mac-Lauf 23.11.2026): lokal liegt die Werkbank auf ihrem eigenen Server 9739, nicht auf dem Server dieses Werkzeugs */
-  if (basis === WURZEL && /^http:\/\/(127\.0\.0\.1|localhost):\d+\/$/.test(WURZEL) && location.port !== '9739') basis = 'http://127.0.0.1:9739/';
+  if (basis === WURZEL && /^http:\/\/(127\.0\.0\.1|localhost):\d+\/$/.test(WURZEL) && location.port !== '9739') basis = 'http://127.0.0.1:10039/';
 
   /* Sprache: die der Seite, wo es Sprachfassungen gibt; bei den Werkzeugen (nur deutsch) die der Werkbank, aus der man kam */
   var imPfad = /(?:^|\/)(en|fr|zh|ko|ar)\//.exec(pfad);

@@ -2,7 +2,7 @@
    Umbau von anleitung_bilder.js aus Le Livre der Vorlage.   node anleitung_bilder.js [basis]   (Server: python3 server.py 9737, am besten mit MARKENBUCH_DATEN=<leerer Ordner>) */
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const PW = require('playwright');
-const A = process.argv[2] || 'http://127.0.0.1:9737/_werkzeuge/markenbuch-editor/';
+const A = process.argv[2] || 'http://127.0.0.1:10037/_werkzeuge/markenbuch-editor/';
 const AUS = path.join(__dirname, 'anleitung');
 const w = (p, ms) => p.waitForTimeout(ms);
 const mehr = async p => { await p.locator('[data-modus="mehr"]').first().click(); await w(p, 500); };

@@ -4,7 +4,7 @@
    node anleitung_bilder.js [basis]   (Server: python3 server.py 9732) */
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const PW = require('playwright');
-const A = process.argv[2] || 'http://127.0.0.1:9732/_werkzeuge/livre/';
+const A = process.argv[2] || 'http://127.0.0.1:10032/_werkzeuge/livre/';
 const AUS = path.join(__dirname, 'anleitung');
 const w = (p, ms) => p.waitForTimeout(ms);
 const K = [

@@ -554,7 +554,7 @@ function speichereBlob(b, name) {
 const VARIANTEN = [{ k: 'schwarz', grund: 'hell', farbe: () => (window.Fundus && Fundus.wert('schwarz')) || '#141210' }, { k: 'weiss', grund: 'dunkel', farbe: () => (window.Fundus && Fundus.wert('weiss')) || '#ffffff' }];
 const TAPETEN = [{ k: 'dunkel', grund: 'dunkel', svg: '/the-cat-and-gun/haus/_werkzeuge/livre/_ob/kleid/tapete-dunkel.svg', boden: '#15120f' }, { k: 'hell', grund: 'hell', svg: '/the-cat-and-gun/haus/_werkzeuge/livre/_ob/kleid/tapete-hell.svg', boden: '#f5f1ea' }];
 function zeichenSvg(id, farbe) {
-  const e = Fundus.elemente({ art: 'zeichen' }).find(x => x.id === id); if (!e) return Promise.reject(new Error('FUNDUS · ' + id));
+  const e = Fundus.elemente({ art: 'zeichen' }).find(x => x.id === id); if (!e) return Promise.reject(new Error('BRAND · ' + id));
   const teile = {}; (e.teile || []).forEach(p => { teile[p.id] = farbe; });
   return Fundus.element(id, { teile });
 }
