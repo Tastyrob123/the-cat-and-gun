@@ -137,5 +137,10 @@
 .ap .st,.ap .bogen,.ap .karte,.ap .handy,.ap .laptop,.ap .kugel,.ap .kreide,.ap .auftakt .text>*{opacity:1!important;transform:none!important}
 .ap .zeile1>span,.ap .zeile2>span{transform:none!important}
 /* Regeln der Werkbank, die auf der Übersicht nicht gelten: Sperrschrift ab 14 px (Prüfpunkt 36); der Block schneidet nichts ab, das macht die Seite (Prüfpunkt 9) */
+.ap .ap-klapp-k{border:0;cursor:pointer;font:500 14px/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ap .ap-klapp-k i svg{transition:transform .4s cubic-bezier(.32,.72,0,1)}.ap .ap-klapp-k[aria-expanded="false"] i svg{transform:rotate(180deg)}
+.ap .ap-klapp-k .ap-auf,.ap .ap-klapp-k[aria-expanded="false"] .ap-zu{display:none}.ap .ap-klapp-k[aria-expanded="false"] .ap-auf{display:inline}
+.ap .ap-klapp[hidden]{display:none}
+.ap .auftakt .knoepfe{position:relative;z-index:3}
 .ap{overflow-x:visible!important}
 .ap .mk__zahl,.ap .mk__zahl span,.ap .tw3 small{font-size:14px!important;letter-spacing:.12em!important}
