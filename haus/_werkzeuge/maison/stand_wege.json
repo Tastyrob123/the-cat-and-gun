@@ -1,7 +1,7 @@
 {
  "_hinweis": "Je Werkzeug: Stand-Weg ab der Wurzel seines Servers (lokal über /_weiter/<werkzeug>/ von server.py), Adresse, Anleitung. Wege wie in der Vorlage (Master 4.1 «Stand-Wege»), Ports aus den AUFTRAG.md. Gilt, wenn das Werkzeug geliefert ist (geliefert.json oder _werkzeuge/<werkzeug>/index.html). Brand book editor und Sticker editor: Stand-Wege aus ihren server.py (23.11.2026).",
  "bureau": {
-  "adresse": "/the-cat-and-gun/haus/_werkzeuge/bureau/",
+  "adresse": "https://catgun-bureau.robert-87f.workers.dev/_werkzeuge/bureau/",
   "stand": "/the-cat-and-gun/haus/_werkzeuge/bureau/api/ueberblick",
   "anleitung": ""
  },
