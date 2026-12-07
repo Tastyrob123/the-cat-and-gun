@@ -21,7 +21,7 @@
 (function () {
   'use strict';
   if (window.TS_SICHER) return;
-  var KANAL = 'https://ntfy.sh/tasty-fehler-a01deab72d92180303fc';
+  var KANAL = 'https://catgun-melder.melder.workers.dev/f';
   var adresse = location.search || '';
   var probe = /[?&]probe\b/.test(adresse);
   var gemeldet = {}, anzahl = 0;

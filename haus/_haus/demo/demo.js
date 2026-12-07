@@ -150,7 +150,7 @@
 
   // ------------------------------------------------------------------ fetch im Demo-Modus
   /* Ausnahme: der Besuchs-Melder der Website (assets/besuch.js → ntfy.sh) meldet weiter, ob jemand die Demo öffnet (Robert 12.11.2026: Melder auf jeder Seite eines Kunden). */
-  var MELDER = /^https:\/\/ntfy\.sh\//;
+  var MELDER = /^https:\/\/(ntfy\.sh|catgun-melder\.melder\.workers\.dev)\//;   // seit 07.12.2026 über den Weiterleiter des Hauses
   function lokaleAdresse(u) { return /^(127\.0\.0\.1|localhost|\[::1\]|0\.0\.0\.0)$/.test(u.hostname) && u.origin !== location.origin; }
   var unbekannt = window.HAUS_DEMO_UNBEKANNT = [];
 

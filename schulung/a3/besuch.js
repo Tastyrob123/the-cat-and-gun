@@ -4,7 +4,7 @@
    (<Projekt>/_melder/melder.py) und schickt die Mail.
    Still bleiben: Prüfprogramme, Roberts Geräte (Zeitzone Asien oder einmal ?ich geöffnet). */
 (function () {
-  var KANAL = 'https://ntfy.sh/the-ca-b3ca34acd3df55395312';
+  var KANAL = 'https://catgun-melder.melder.workers.dev/b';
   try {
     var q = location.search;
     if (/[?&]ich=aus\b/.test(q)) localStorage.removeItem('tasty-ich');
