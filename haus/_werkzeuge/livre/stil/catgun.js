@@ -447,3 +447,41 @@
   addEventListener('load', tick);
   lauf();
 })();
+
+/* ---------- Farbkarten füllen sich einzeln (Robert 07.12.2026: «die farben füllen sich aber nicht auf !») ----------
+   .voll an jeder Karte, sobald sie selbst ins Bild kommt (von unten: Oberkante über 92 % der Höhe, von oben: Unterkante unter 14 %); ohne Übergang zurück, wenn sie 200 px ausserhalb liegt, damit
+   das Füllen bei jedem Hereinkommen wieder läuft, nach unten und nach oben. --i zählt innerhalb der Reihe, so beginnt jede Reihe vorn. */
+(function () {
+  'use strict';
+  var karten = [].slice.call(document.querySelectorAll('.gr .fl .fz[data-r]'));
+  if (!karten.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { karten.forEach(function (k) { k.classList.add('voll'); }); return; }
+  var reihen = function () {
+    [].forEach.call(document.querySelectorAll('.gr .fl'), function (fl) {
+      var oben = null, j = 0;
+      [].forEach.call(fl.querySelectorAll('.fz[data-r]'), function (k) {
+        if (k.offsetTop !== oben) { oben = k.offsetTop; j = 0; }
+        k.style.setProperty('--i', j++);
+      });
+    });
+  };
+  var RAND = 200;
+  var lauf = function () {
+    var H = innerHeight;
+    karten.forEach(function (k) {
+      var r = k.getBoundingClientRect();
+      if (!r.height) return;
+      var voll = k.classList.contains('voll');
+      if (!voll && r.top < H * .92 && r.bottom > H * .14) k.classList.add('voll');   /* von oben: erst unter der Leiste «To the top» */
+      else if (voll && (r.top > H + RAND || r.bottom < -RAND)) {
+        k.classList.add('still'); k.classList.remove('voll'); void k.offsetWidth; k.classList.remove('still');
+      }
+    });
+  };
+  var bald = 0;
+  var tick = function () { if (bald) return; bald = requestAnimationFrame(function () { bald = 0; lauf(); }); };
+  addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', function () { reihen(); tick(); });
+  addEventListener('load', function () { reihen(); tick(); });
+  reihen(); lauf();
+})();

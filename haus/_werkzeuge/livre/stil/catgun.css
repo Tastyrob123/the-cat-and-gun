@@ -349,3 +349,12 @@ html{scroll-padding-top:24px}
   .her__c li span{font-size:clamp(8px,.95vw,10px);letter-spacing:0}
   .her__c li b{font-size:clamp(7.5px,.8vw,9px);letter-spacing:.04em;overflow-wrap:anywhere}
 }
+
+/* ---------- Farbkarten füllen sich einzeln, wenn die Karte selbst hereinkommt (Robert 07.12.2026: «die farben füllen sich aber nicht auf !») ----------
+   Vorher füllte .da der ganzen Gruppe alle Karten auf einmal; in Gruppen mit mehreren Reihen (Website 4 × 2, Print 5 × 3) liefen die unteren Reihen
+   unterhalb des Bildschirms ab und standen schon voll da. Jetzt steuert .voll (catgun.js) jede Karte; --i zählt innerhalb der Reihe. */
+.gr .fz[data-r]:not(.voll) .fz__f::before{clip-path:inset(0 100% 0 0)}
+.gr .fz[data-r].voll .fz__f::before{clip-path:inset(0 0 0 0)}
+.gr .fz[data-r]:not(.voll) .fz__h{opacity:0}
+.gr .fz[data-r].voll .fz__h{opacity:.85}
+.gr .fz[data-r].still .fz__f::before,.gr .fz[data-r].still .fz__h{transition:none!important}
