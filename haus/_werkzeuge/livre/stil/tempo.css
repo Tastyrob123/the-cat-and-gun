@@ -1,0 +1,81 @@
+/* Style guide: die Auftritte des Markenbuchs (marke/buch) mit den Werten aus TEMPO.md (Oberchat 06.12.2026, nach Robert: «Diese ganzen Effekte … das passiert alles
+   zu schnell»). stil_bau.py hängt diese Datei als letztes Stilblatt an. Kurve cubic-bezier(.16,1,.3,1); Tafeln, Feder-Tafeln und Flug 1,3 s, Fotos darin 1,8 s, Titel
+   aus der Maske und Buchstaben 1,4 s, Farbfelder 1,4 s, Staffel 110 ms (--i bis 7). Wege: Tafeln 48 px und .94, Feder, Flug und Titelfotos 48 px, alle in Richtung des
+   Scrollens (--wk-dir aus wiederkehr-stil.js). Formen, Unschärfe, Reihenfolge und Aussehen bleiben wie im Buch, die schwebenden Fotos im Titel bleiben. Unschärfe
+   kommt nicht auf die grossen Tafeln des Buchs (LEISTUNG.md Regel 12: nie auf ganzen Tafeln). */
+:root{--ap:cubic-bezier(.16,1,.3,1)}
+/* Tafeln */
+.js [data-r]:where(:not([data-r="kopf"],[data-r="maske"],[data-r="feder"],[data-r="flug"],[data-r="faecher"],[data-r="anteil"],[data-r="prunk"],[data-r="ende"],[data-r="zeichen"])){transition:opacity 1.3s var(--ap),transform 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* Feder-Tafeln: 80–140 px und 0,93 wie im Buch, ohne Nachfedern; das Foto darin zoomt von 1,14 */
+.js [data-r="feder"]{transition:transform 1.3s var(--ap),opacity 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+.js [data-r="feder"] .k3__b img,.js [data-r="feder"] .schirm__b img,.js [data-r="feder"] .kerbbild img{transition:transform 1.8s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* Flug: voller Weg wie im Buch, ohne Überschwingen */
+.js [data-r="flug"]{transition:opacity 1.3s var(--ap),transform 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* Titel aus der Maske (110 %), Wort für Wort */
+.z>span{transition:transform 1.4s var(--ap)}
+.z:nth-child(2)>span{transition-delay:.06s}.z:nth-child(3)>span{transition-delay:.12s}
+.titel__w .z>span{transition-duration:1.4s;transition-delay:calc(var(--start) + .15s)}
+.sch__aa .z>span{transition-duration:1.4s}
+.bau__t .z>span{transition-delay:.15s}
+/* Buchstaben rollen hoch (108 %, 2,5°) */
+.wo>span{transition:transform 1.4s var(--ap);transition-delay:calc(var(--d,0s) + min(var(--k,0),24) * 19ms)}
+.mk .wo>span{--d:0s}
+/* Text erscheint unscharf aus dem Nichts (Unschärfe, 0,28 em) */
+.bu{transition:opacity 1.3s var(--ap),filter 1.3s var(--ap),transform 1.3s var(--ap);transition-delay:calc(var(--d,0s) + min(var(--k,0),24) * 34ms)}
+.mk__lead{transition:opacity 1.3s var(--ap) 0s,transform 1.3s var(--ap) 0s}
+.mk::after{transition:transform 1.3s var(--ap) 0s}
+.mk__kap i{transition:transform 1.3s var(--ap) 0s}
+.mk__kap i::after{transition:transform 1.3s var(--ap) .45s}
+.sw__k::before{transition:transform 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* Farbfelder füllen sich von links */
+.fz__f::before{transition:clip-path 1.4s var(--ap),background 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms),0s}
+.fz__h{transition:opacity 1.3s var(--ap) .35s}
+.her__st{transition:clip-path 1.4s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+.anteil__b{transition:clip-path 1.4s var(--ap) 0s}
+.js .ko .ko__p{transition:clip-path 1.4s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* weitere Auftritte des Buchs mit ihren eigenen Wegen */
+.titel__kap i{transition:transform 1.3s var(--ap) calc(var(--start) + .1s)}
+.js .titel__z{transition:opacity 1.3s var(--ap) var(--start),transform 1.3s var(--ap) var(--start)}
+.fa{transition:transform 1.3s var(--ap),opacity 1.3s var(--ap);transition-delay:calc(min(var(--j,0),12) * 45ms)}
+.da .fa:hover,.da .fa:focus-visible{transition:transform .55s var(--ap);transition-delay:0s}
+.faecher__h{transition:opacity 1.3s var(--ap) .6s}
+.da .streif{animation:streif 1.4s var(--ap) both;animation-delay:calc(.3s + min(var(--i,0),7) * 110ms)}
+.prunk__z b>span{transition:transform 1.4s var(--ap);transition-delay:calc(var(--i) * 110ms)}
+.prunk__z i{transition:transform 1.3s var(--ap);transition-delay:calc(var(--i) * 110ms + .19s)}
+.prunk__z small{transition:opacity 1.3s var(--ap);transition-delay:calc(var(--i) * 110ms + .34s)}
+.strich::before{transition:transform 1.3s var(--ap) 0s}
+.strich svg{transition:transform 1.3s var(--ap) .2s}
+.ende__w{transition:opacity 1.3s var(--ap) 0s,transform 1.3s var(--ap) 0s}
+.ende__s{transition:opacity 1.3s var(--ap) .15s}
+.ende .knr{transition:opacity 1.3s var(--ap) .3s,transform 1.3s var(--ap) .3s}
+.da.lock--groessen svg{animation:wippen 1.3s var(--ap) both;animation-delay:calc(min(var(--k,0),7) * 110ms)}
+.nein i{transition:transform 1.3s var(--ap)}
+.nein:nth-child(1) i{transition-delay:.3s}.nein:nth-child(2) i{transition-delay:.36s}.nein:nth-child(3) i{transition-delay:.42s}.nein:nth-child(4) i{transition-delay:.48s}
+/* Wege (Robert 05.12.2026, 22:59: «Das ist viel zu weit»; 06.12.2026: Effekte deutlich, keine Mini-Wege, kein Effekt schwächer; TEMPO.md): Tafeln 48 px und .94,
+   Feder-Tafeln, Flug und Titelfotos 48 px statt 80–140 px, 40 vh und 90 px. Einblenden, Feder-Schrumpfen (0,93), Drehen, Zoomen (1,14), Rollen aus der Maske
+   und Unschärfe bleiben wie im Buch. Überlappen verhindert die Reihenfolge (spätere Stücke starten später). */
+.js [data-r]:where(:not([data-r="kopf"],[data-r="maske"],[data-r="feder"],[data-r="flug"],[data-r="faecher"],[data-r="anteil"],[data-r="prunk"],[data-r="ende"],[data-r="zeichen"])){transform:translate3d(0,calc(var(--wk-dir,1) * 48px),0) scale(.94)}
+.js [data-r="feder"]{transform:translate3d(0,calc(var(--wk-dir,1) * 48px),0) scale(.93)}
+.js [data-r="flug"]{transform:translate3d(0,calc(var(--wk-dir,1) * 48px),0) rotate(var(--fw,8deg)) scale(1.08)}
+.js .titel .hb[data-r]{translate:0 calc(var(--wk-dir,1) * 48px)}
+@media (prefers-reduced-motion:reduce){
+  .js [data-r],.js [data-r] img,.z>span,.wo>span,.bu,.mk__lead,.mk::after,.mk__kap i,.mk__kap i::after,.fa,.titel__z,.titel__kap i,.prunk__z b>span,.prunk__z i,.prunk__z small,.strich::before,.strich svg,.ende__w,.ende__s,.ende .knr,.lock--groessen svg,.streif,.nein i{transition:none!important;animation:none!important}
+  .fz__f::before,.her__st,.anteil__b,.js .ko .ko__p{clip-path:none!important;transition:none!important}
+}
+/* Wiederkehr (wiederkehr-stil.js): ein Stück, das das Bild ganz verlassen hat, geht ohne Übergang auf seinen Anfang zurück */
+.wk-zu,.wk-zu *,.wk-zu::before,.wk-zu::after,.wk-zu *::before,.wk-zu *::after{transition:none!important;animation:none!important}
+/* Erster Blick (Oberchat 06.12.2026 nach Robert, «hakelig geladen»; CLAUDE.md «erster Blick komplett»): Fotos und Sticker im Titel starten im selben Moment wie
+   der Schriftzug (--start + .15s), nicht mehr 0,45–0,96 s und 1,15–1,67 s danach der Reihe nach. Wege, Zoom, Drehen, Dauer und Schweben bleiben wie im Buch. */
+.js .titel .hb[data-r],.js .titel .fs[data-r]{transition-delay:calc(var(--start) + .15s)}
+/* Unschärfe der Buchstaben nur nahe am Bild (wiederkehr-stil.js setzt bu-nah): weit weg ohne Filter; nahe unscharf ohne Übergang; beim Auftritt (da) von unscharf
+   auf scharf in der Zeit des Buchs (1,3 s, Staffel 34 ms) */
+.bu{filter:none;transition-property:opacity,transform}
+.bu-nah .bu{filter:blur(5px)}
+.da .bu,.da.bu-nah .bu,.da .bu-nah .bu{filter:none;transition-property:opacity,filter,transform}
+/* Auftritt im nächsten Bild (Oberchat 06.12.2026 nach Robert: «… dann hängt die und dann lädt die so ganz schnell nach»; im Style guide standen Reihen Farbfelder
+   grau und Titel unscharf): Jedes Stück beginnt seinen Auftritt im ersten Bild nach dem Eintritt. Die Vorlaufzeit vor dem ersten Teil eines Stücks ist weg
+   (Farbfelder 0,25 s, Buchstaben 0,12 s, Kapitelköpfe 0,1 s, Striche, Ende, Prunkzahlen), die Abstände der Teile untereinander, Dauer, Kurve, Wege, Unschärfe
+   und die Staffel von 110 ms bleiben gleich. Vorher nach schnellem Scrollen 0,3 s lang nichts in Bewegung, danach alles zugleich. */
+/* Fotos und Sticker im Titel nie aus dem Nichts (Oberchat 06.12.2026, Robert: «Die Bilder … erscheinen aus dem Nichts, überblenden sich»; CLAUDE.md «erster
+   Blick komplett»): ab dem ersten Bild deckend, auch beim Zurückscrollen zum Titel. Steigen, Zoom und Drehen bleiben mit gleicher Dauer, das Schweben bleibt. */
+.js .titel .hb[data-r],.js .titel .fs[data-r]{opacity:1}

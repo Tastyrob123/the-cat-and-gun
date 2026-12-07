@@ -1,0 +1,47 @@
+/* The Cat & Gun · all 37 colours of the brand book · brand book for review, Tasty Studios */
+:root{
+  /* Ground */
+  --cg-plaster:#f5f1ea;   /* Plaster · White plaster of the arches, page ground */
+  --cg-sand:#e9dfcf;   /* Sand · Sand-coloured sections */
+  /* Wordmark and text */
+  --cg-black:#141210;   /* Black · Black of the wordmark */
+  --cg-dark-wood:#4a2f20;   /* Dark wood · Dark wood */
+  /* Wood */
+  --cg-wood:#8a5634;   /* Wood · Wood of the bar counter */
+  --cg-light-wood:#c99d70;   /* Light wood · Light wood */
+  /* Felt and palm */
+  --cg-felt-red:#b5343a;   /* Felt red · Felt of the pool table, only as a line */
+  --cg-palm-green:#24452f;   /* Palm green · Palms and garden (photo 19) */
+  /* Print */
+  --cg-paper:#f5f0e7;   /* Paper · Paper white of the print pieces */
+  --cg-white:#ffffff;   /* White · Pure white */
+  --cg-pool-table-red:#a8232a;   /* Pool table red · Cloth of the pool table (photos 09, 13) */
+  --cg-light-red:#d0453e;   /* Light red · Lighter red of the pool table */
+  --cg-wood-print:#9b5d33;   /* Wood · Warm wood of counters and tables (photos 08, 16) */
+  --cg-rattan:#d9b88a;   /* Rattan · Rattan chairs */
+  --cg-grey:#6e675e;   /* Grey · Grey for small print */
+  --cg-chalk:#f1eee6;   /* Chalk · Chalk on the chalkboard */
+  --cg-red-chalk:#ee8a7c;   /* Red chalk · Red chalk on the chalkboard */
+  --cg-yellow:#f2c94c;   /* Yellow · Yolk yellow (eggs sticker, beer mat) */
+  --cg-coffee:#5a3826;   /* Coffee · Coffee brown */
+  --cg-coconut-green:#6f8f3a;   /* Coconut green · Coconut sticker */
+  --cg-matcha:#8fae5a;   /* Matcha · Matcha sticker */
+  --cg-curry:#c27a2c;   /* Curry · Curry House sticker */
+  --cg-ivory:#f7f1e3;   /* Ivory · Pool balls and the key ring */
+  /* Super Juices */
+  --cg-melonberry:#d8323f;   /* Melonberry · Super Juice, colour from photos 13 and 36 */
+  --cg-mango-tango:#f0a12a;   /* Mango Tango · Super Juice, colour from photos 13 and 36 */
+  --cg-pineapple-punch:#f2c94c;   /* Pineapple Punch · Super Juice, colour from photos 13 and 36 */
+  --cg-the-green-glow:#8cbf3f;   /* The Green Glow · Super Juice, colour from photos 13 and 36 */
+  --cg-turbo-tonic:#e8762b;   /* Turbo Tonic · Super Juice, colour from photos 13 and 36 */
+  --cg-the-purple-potion:#7d2552;   /* The Purple Potion · Super Juice, colour from photos 13 and 36 */
+  /* Website */
+  --cg-ink:#15120f;   /* Ink · Dark ground on the website */
+  --cg-ink-2:#211c18;   /* Ink 2 · Second dark ground */
+  --cg-plaster-2:#ece5d9;   /* Plaster 2 · Shaded plaster */
+  --cg-sage:#e6e8dc;   /* Sage · Sage-coloured sections */
+  --cg-text:#1d1915;   /* Text · Running text */
+  --cg-grey-website:#6c6157;   /* Grey · Quiet text */
+  --cg-light:#f4efe7;   /* Light · Text on dark ground */
+  --cg-light-2:#bdb2a5;   /* Light 2 · Quiet text on dark ground */
+}
