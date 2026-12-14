@@ -260,9 +260,17 @@
     } catch (e) { var d = new Date(); std = (d.getUTCHours() + 8) % 24; min = d.getUTCMinutes(); }
     var m = (std % 24) * 60 + min, offen = m >= 420 && m < 1320;
     var satz = offen ? 'Open now · until 10PM' : (m < 420 ? 'Opens today at 7AM' : 'Opens tomorrow at 7AM');
+    satz = (window.CG_T || {})[satz] || satz;   /* Sprachfassungen (14.12.2026): Text aus der Seite */
     D.querySelectorAll('[data-heute]').forEach(function (el) { el.querySelector('span').textContent = satz; el.classList.toggle('zu', !offen); });
   }
   heute(); setInterval(heute, 60000);
+
+  /* ---------- Sprachwahl in der Kopfleiste: schliesst bei Klick daneben und mit Escape */
+  var spr = D.querySelector('.spr');
+  if (spr) {
+    D.addEventListener('click', function (e) { if (spr.open && !spr.contains(e.target)) spr.open = false; });
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && spr.open) { spr.open = false; spr.querySelector('summary').focus(); } });
+  }
 
   /* ---------- Karte: Rubrik in der Leiste markieren */
   var rn = D.querySelector('.rubriknav');

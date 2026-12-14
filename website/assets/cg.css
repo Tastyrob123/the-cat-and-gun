@@ -795,3 +795,26 @@ main>.auftakt,main>.skopf{background-image:var(--fisch-d);background-size:46px 4
   .js .auftakt .at-boegen .rahmen,.js .auftakt .at-boegen img,.js .skopf .sk-bild,.js .skopf .sk-bild img{transform:none}
   .js .auftakt .at-unten>*,.js .skopf .sk-rest>*{transform:none;opacity:1}
 }
+
+/* ---------- Sprachwahl in der Kopfleiste (14.12.2026): zehn Sprachen, zwei Spalten */
+.spr{position:relative}
+.spr summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px 0 14px;border-radius:999px;font:400 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:background .5s}
+.spr summary::-webkit-details-marker{display:none}
+.spr summary svg{width:10px;height:10px;transition:transform .45s var(--ein)}
+.spr summary:hover,.spr[open] summary{background:rgba(255,255,255,.1)}
+.spr[open] summary svg{transform:rotate(180deg)}
+.spr-l{position:absolute;top:calc(100% + 14px);right:-6px;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:288px;padding:8px;border-radius:22px;background:rgba(21,18,15,.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 36px -18px rgba(0,0,0,.7)}
+.nav .spr-l a{display:flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;color:var(--hell);text-decoration:none;font:400 15px/1 "Instrument Sans",-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap}
+.nav .spr-l a:hover{background:rgba(255,255,255,.1)}
+.nav .spr-l a.aktiv{background:var(--hell);color:var(--tinte)}
+/* Schriften für Japanisch, Chinesisch, Koreanisch: Zeichen, die Gloock, Instrument Sans und DM Mono nicht haben, kommen aus den Schriften des Geräts */
+html:lang(ja){--titel:"Gloock","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;--mono:"DM Mono","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
+html:lang(zh-Hans){--titel:"Gloock","Songti SC","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;--mono:"DM Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html:lang(ko){--titel:"Gloock","AppleMyungjo","Noto Serif CJK KR","Noto Serif KR","Batang",serif;--mono:"DM Mono","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+html:lang(ko) body{word-break:keep-all}
+html:lang(ja) body{line-break:strict}
+@media (max-width:899px){.nav{position:relative}.spr{position:static}.spr-l{right:0}}
+@media (max-width:899px){.spr summary{gap:0;padding:0 10px}.spr summary svg{display:none}}
+
+/* Gegencheck 14.12.2026: lange Datumszeilen dehnen die Tafel nicht mehr, der Text bleibt im Kartenrand */
+.m-tafel{grid-template-columns:minmax(0,1fr)}
